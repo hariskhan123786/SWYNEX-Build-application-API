@@ -1,0 +1,9 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input: GET /applications?limit=5,"200, 5 records, pagination total 24","200, 5 records, total 24, totalPages 5",PASS,"test/api.test.js T01; docs/smoke-test-output.txt"
+T02,Missing or empty input: POST /applications {},"422 with required-field details","422, 4 details (role/status/submitted_date/reviewer_role)",PASS,"test/api.test.js T02; smoke output HTTP 422"
+T03,Constraint violation: invalid role/status/reviewer_role enums,"422 listing each invalid field","422 with 3 details",PASS,"test/api.test.js T03"
+T04,Create valid record without id,"201 with auto id APPLICATION-0025, fetchable by GET","201 APPLICATION-0025, GET 200",PASS,"test/api.test.js; smoke output"
+T05,Duplicate application_id,"409 conflict","409",PASS,"test/api.test.js"
+T06,Filter status=closed and search by id,"Only closed records; search total 1","As expected",PASS,"test/api.test.js"
+T07,Status workflow open->pending->closed; closed->open,"200, 200, then 409 with allowed []","As expected",PASS,"test/api.test.js; smoke output HTTP 409"
+T08,Unknown id / invalid JSON / delete,"404 / 400 / 200 then GET 404","As expected",PASS,"test/api.test.js"

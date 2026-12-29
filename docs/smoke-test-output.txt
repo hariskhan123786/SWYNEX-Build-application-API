@@ -1,0 +1,57 @@
+$ GET /health
+{
+  "status": "ok",
+  "records": 24
+}
+$ GET /applications?status=pending&limit=2
+{
+  "data": [
+    {
+      "application_id": "APPLICATION-0001",
+      "role": "owner",
+      "status": "pending",
+      "submitted_date": "Submitted Date 1",
+      "reviewer_role": "recruiter"
+    },
+    {
+      "application_id": "APPLICATION-0002",
+      "role": "agent",
+      "status": "pending",
+      "submitted_date": "Submitted Date 2",
+      "reviewer_role": "viewer"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 2,
+    "total": 10,
+    "totalPages": 5
+  }
+}
+$ POST /applications (valid)
+{
+  "data": {
+    "application_id": "APPLICATION-0025",
+    "role": "agent",
+    "status": "open",
+    "submitted_date": "Submitted Date 6",
+    "reviewer_role": "recruiter"
+  }
+}
+$ POST /applications (empty -> 422)
+{
+  "error": "Validation failed",
+  "details": [
+    "role is required",
+    "status is required",
+    "submitted_date is required",
+    "reviewer_role is required"
+  ]
+}
+HTTP 422
+$ PATCH status closed->open (409)
+{
+  "error": "Invalid transition closed -> open",
+  "allowed": []
+}
+HTTP 409
